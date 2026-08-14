@@ -11,16 +11,25 @@
             border: 2px solid #aaa;
         }
 
-        .qualquercoisa-tooltip {
-            background-color: blueviolet;
-            color: orange;
+
+        .lala-tooltip .tooltip-inner {
+            background-color: rgb(138, 43, 226);
+            color: rgb(253, 146, 5);
+        }
+
+        .lala-tooltip .tooltip-arrow::before {
+           /* border-top-color: rgb(138, 43, 226) !important;
+            border-bottom-color: rgb(138, 43, 226) !important; */
+            border-right-color: rgb(138, 43, 226) !important;
+           /* border-left-color: rgb(138, 43, 226) !important; */
+            /* Altera a cor da setinha (ajuste conforme a posição) */
         }
     </style>
 </head>
 
-<body>
+<body><!--implementando Scrollpy-->
     <main class="container">
-        <nav class="navbar bg-body-tertiary navbar-expand-lg" data-bs-theme="dark">
+        <nav class="navbar bg-body-tertiary navbar-expand-lg fixed-top container mb-5" id="navscroll" data-bs-theme="dark"  >
             <div class="container-fluid">
                 <a class="navbar-brand" href="#">Navbar</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#conteudo"
@@ -30,13 +39,13 @@
                 <div class="collapse navbar-collapse" id="conteudo">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="#">Home</a>
+                            <a class="nav-link active" aria-current="page" href="#scroll1">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#">Link1</a>
+                            <a class="nav-link" href="#scroll2">parte2</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#">Link2</a>
+                            <a class="nav-link" href="#scroll3">parte3</a>
                         </li>
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
@@ -44,12 +53,12 @@
                                 Dropdown
                             </a>
                             <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="#">Action</a></li>
-                                <li><a class="dropdown-item" href="#">Another action</a></li>
+                                <li><a class="dropdown-item" href="#scroll4">parte4</a></li>
+                                <li><a class="dropdown-item" href="#scroll5">parte5</a></li>
                                 <li>
                                     <hr class="dropdown-divider">
                                 </li>
-                                <li><a class="dropdown-item" href="#">Something else here</a></li>
+                                <li><a class="dropdown-item" href="#scroll16">parte6</a></li>
                             </ul>
                         </li>
                     </ul>
@@ -57,11 +66,12 @@
             </div>
         </nav>
 
-        <section>
-            <article>
+        <section class="mb-3">
+            <article class="p-3 rounded-2"
+            data-bs-spy="scroll" data-bs-target="#navscroll" data-bs-root-margin="0px 0px -40%" data-bs-smooth-scroll="true" >
                 <div class="row">
                     <div class="col-sm-12 col-md-4 linha">
-                        <p>Video ao lado</p>
+                        <p id="#scroll1">Video ao lado</p>
                     </div>
                     <div class="col-sm-12 col-md-8 linha">
                         <video width="320" height="240" controls autoplay muted>
@@ -71,23 +81,19 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-sm-12 col-md-4 linha">
-                        <p>Video do Youtube</p>
-                        <button type="button" class="btn btn-secondary" data-bs-toggle="tooltip"
-                            data-bs-placement="bottom" data-bs-custom-class="qualquercoisa-tooltip" data-bs-html="true"
-                            data-bs-title="<i>exemplo de </i><b><u>Tooltip</u></b>">
-                            Custom tooltip
+                    <div class="col-sm-12 col-md-4 linha" id="toastPlacement">
+                        <p id="#scroll2">Video do Youtube</p>
+                        <button type="button" class="btn btn-secondary" data-bs-toggle="tooltip" id="toastbtn"
+                            data-bs-placement="right" data-bs-custom-class="lala-tooltip" data-bs-html="true"
+                            data-bs-title="<i>Exemplo</i> de <b><u>Tooltip</u></b>.">
+                            Passe o mouse
                         </button>
-                        <div class="toast fade show" role="alert" aria-live="assertive" aria-atomic="true">
+                        <div class="toast" role="alert" aria-live="assertive" aria-atomic="true">
                             <div class="toast-header">
-                                <svg aria-hidden="true" class="bd-placeholder-img rounded me-2" height="20"
-                                    preserveAspectRatio="xMidYMid slice" width="20" xmlns="http://www.w3.org/2000/svg">
-                                    <rect width="100%" height="100%" fill="#007aff"></rect>
-                                </svg>
-                                <strong class="me-auto">Bootstrap</strong>
+                                <b class="me-auto">Bootstrap</b>
                                 <small>11 mins ago</small>
-                                <button type="button" class="btn-close" data-bs-dismiss="toast"
-                                    aria-label="Close"></button>
+                                <button type="button" class="btn-close" data-bs-dismiss="toast" 
+                                aria-label="Close"></button>
                             </div>
                             <div class="toast-body">
                                 Hello, world! This is a toast message.
@@ -99,13 +105,44 @@
                             src="https://www.youtube.com/watch?v=tgbNymZ7vqY&list=RDtgbNymZ7vqY&start_radio=1">
                         </iframe>
                     </div>
-
-                    <div class="spinner-border text-success" role="status">
-                        <span class="visually-hidden">Loading...</span>
-
-                    </div>
-
                 </div>
+                <div class="spinner-border text-success" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <div class="toast show">
+                    <div class="toast-header">
+                        <strong class="me-auto">Toast Header</strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+                    </div>
+                    <div class="toast-body">
+                        <p id="#scroll">Some text inside the toast body</p>
+                    </div>
+                </div>
+                <div class="alert alert-succes">
+                    <p id="#scroll1">texto do alert</p>
+                                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+                </div>
+                    <div class="alert alert-info">
+                    <p id="#scroll2">texto do alert</p>
+                                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+                </div>
+                    <div class="alert alert-info">
+                    <p id="#scroll13">texto do alert</p>
+                                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+                </div>
+                  <div class="alert alert-info">
+                    <p id="#scroll4">texto do alert</p>
+                                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+                </div>
+                  <div class="alert alert-info">
+                    <p id="#scroll5">texto do alert</p>
+                                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+                </div>
+                  <div class="alert alert-info">
+                    <p id="#scroll16">texto do alert</p>
+                                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+                </div>
+                 
             </article>
         </section>
     </main>
